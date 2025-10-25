@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TheFit — Cart</title>
+  <link rel="stylesheet" href="home.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet" />
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<header>
+  <div class="logo">TheFit</div>
+  <nav>
+    <a href="index.html ">HOME</a>
+    <a href="product.html">PRODUCTS</a>
+    <a href="about.html">ABOUT</a>
+    <a href="fit.html">CONTACT</a>
+    <a href="login.html"><i class="fa-solid fa-user"></i> LOGIN</a>
+    <a href="cart.html" class="social"><i class="fa-solid fa-cart-shopping"></i></a>
+
+  </nav>
+</header>
+
+  <main class="cart-container">
+    <h1>Your Shopping Cart</h1>
+
+    <div class="cart-content">
+      <div class="cart-items">
+        <div class="cart-item">
+          <img src="https://i.pinimg.com/1200x/c8/25/f6/c825f6349acce996cd8c016ee02fe327.jpg" alt="Product">
+          <div class="item-info">
+            <h3>Men's classic</h3>
+            <p>$89.99</p>
+            <div class="quantity">
+              <button class="qty-btn">-</button>
+              <span>1</span>
+              <button class="qty-btn">+</button>
+            </div>
+            <button class="remove-btn">Remove</button>
+          </div>
+        </div>
+
+        <div class="cart-item">
+          <img src="https://i.pinimg.com/1200x/6e/08/c5/6e08c55fa48804f5d9a25b294ee461d2.jpg" alt="Product">
+          <div class="item-info">
+            <h3>Women's Hoodie</h3>
+            <p>$59.99</p>
+            <div class="quantity">
+              <button class="qty-btn">-</button>
+              <span>2</span>
+              <button class="qty-btn">+</button>
+            </div>
+            <button class="remove-btn">Remove</button>
+          </div>
+        </div>
+
+        <div class="cart-item">
+          <img src="https://i.pinimg.com/1200x/22/a7/01/22a701f355e07a70c629ed0483035235.jpg" alt="Product">
+          <div class="item-info">
+            <h3>Kids Graphic Tee</h3>
+            <p>$24.99</p>
+            <div class="quantity">
+              <button class="qty-btn">-</button>
+              <span>1</span>
+              <button class="qty-btn">+</button>
+            </div>
+            <button class="remove-btn">Remove</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cart-summary">
+        <h2>Order Summary</h2>
+        <div class="summary-item">
+          <span>Subtotal:</span>
+          <span>$174.97</span>
+        </div>
+        <div class="summary-item">
+          <span>Tax (5%):</span>
+          <span>$8.75</span>
+        </div>
+        <div class="summary-total">
+          <span>Total:</span>
+          <span>$183.72</span>
+        </div>
+        <div class="summary-buttons">
+          <button class="continue-btn" onclick="window.location.href='products.html'">Continue Shopping</button>
+          <button class="checkout-btn">Checkout</button>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TheFit - Login/Register</title>
+  <link rel="stylesheet" href="home.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <header>
+  <div class="logo">TheFit</div>
+  <nav>
+    <a href="index.html ">HOME</a>
+    <a href="product.html">PRODUCTS</a>
+    <a href="about.html">ABOUT</a>
+    <a href="fit.html">CONTACT</a>
+    <a href="login.html"><i class="fa-solid fa-user"></i> LOGIN</a>
+    <a href="cart.html" class="social"><i class="fa-solid fa-cart-shopping"></i></a>
+
+  </nav>
+</header>
+
+<main class="container" style="padding:60px 20px; display:flex; justify-content:center; flex-wrap:wrap; gap:40px;">
+  
+  <!-- Login Form -->
+  <div class="form-card" id="login-card">
+    <h2>Login</h2>
+    <form id="login-form">
+      <label>Email
+        <input class="input" type="email" name="email" placeholder="Enter your email" required>
+      </label>
+      <label>Password
+        <input class="input" type="password" name="password" placeholder="Enter password" required>
+      </label>
+      <button class="btn primary" type="submit">Login</button>
+    </form>
+    <p class="small-muted">
+      Don't have an account? <span class="toggle-form" style="cursor:pointer; color:#c0933f;">Register</span>
+    </p>
+  </div>
+
+  <!-- Register Form -->
+  <div class="form-card1" id="register-card" style="display:none;">
+    <h2>Register</h2>
+    <form id="register-form">
+      <label>Full Name
+        <input class="input" type="text" name="name" placeholder="Enter full name" required>
+      </label>
+      <label>Email
+        <input class="input" type="email" name="email" placeholder="Enter your email" required>
+      </label>
+      <label>Password
+        <input class="input" type="password" name="password" placeholder="Enter password" required>
+      </label>
+      <label>Confirm Password
+        <input class="input" type="password" name="confirmPassword" placeholder="Confirm password" required>
+      </label>
+      <button class="btn primary" type="submit">Register</button>
+    </form>
+    <p class="small-muted">
+      Already have an account? <span class="toggle-form" style="cursor:pointer; color:#c0933f;">Login</span>
+    </p>
+  </div>
+
+</main>
+
+<script>
+  const loginCard = document.getElementById('login-card');
+  const registerCard = document.getElementById('register-card');
+  const toggleForms = document.querySelectorAll('.toggle-form');
+  const userLinks = document.getElementById('user-links');
+
+  // Toggle login/register
+  toggleForms.forEach(t => t.addEventListener('click', () => {
+    loginCard.style.display = loginCard.style.display === 'none' ? 'block' : 'none';
+    registerCard.style.display = registerCard.style.display === 'none' ? 'block' : 'none';
+  }));
+
+  // Register form
+  document.getElementById('register-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const name = e.target.name.value.trim();
+    const email = e.target.email.value.trim();
+    const password = e.target.password.value;
+    const confirmPassword = e.target.confirmPassword.value;
+
+    if(password !== confirmPassword) return alert("Passwords do not match!");
+    // Save to localStorage
+    let users = JSON.parse(localStorage.getItem('users') || '[]');
+    if(users.find(u => u.email === email)) return alert("User already exists!");
+    users.push({name,email,password});
+    localStorage.setItem('users', JSON.stringify(users));
+    alert("Registration successful!");
+    loginCard.style.display = 'block';
+    registerCard.style.display = 'none';
+  });
+
+  // Login form
+  document.getElementById('login-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const email = e.target.email.value.trim();
+    const password = e.target.password.value;
+    let users = JSON.parse(localStorage.getItem('users') || '[]');
+    const user = users.find(u => u.email === email && u.password === password);
+    if(!user) return alert("Invalid email or password!");
+    // Save logged-in user
+    localStorage.setItem('loggedInUser', JSON.stringify(user));
+    alert("Login successful! Redirecting...");
+    window.location.href = 'index.html';
+  });
+
+  // Show logged-in user in navbar
+  function updateNavbar() {
+    const user = JSON.parse(localStorage.getItem('loggedInUser'));
+    if(user) {
+      userLinks.innerHTML = `<span>Hi, ${user.name}</span> | <button id="logout-btn" class="btn" style="padding:5px 10px;">Logout</button>`;
+      document.getElementById('logout-btn').addEventListener('click', () => {
+        localStorage.removeItem('loggedInUser');
+        window.location.reload();
+      });
+    }
+  }
+  updateNavbar();
+  // Login form validation
+document.getElementById('login-form').addEventListener('submit', e => {
+  e.preventDefault();
+
+  const email = e.target.email.value.trim();
+  const password = e.target.password.value;
+  let users = JSON.parse(localStorage.getItem('users') || '[]');
+
+  // Basic validations
+  if (!email) {
+    return alert("Email is required!");
+  }
+
+  // Email Format Validation
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailPattern.test(email)) {
+    return alert("Please enter a valid email address!");
+  }
+
+  if (!password) {
+    return alert("Password is required!");
+  }
+
+  if (password.length < 6) {
+    return alert("Password must be at least 6 characters long!");
+  }
+
+  const user = users.find(u => u.email === email);
+
+  if (!user) {
+    return alert("User not found! Please register an account.");
+  }
+
+  if (user.password !== password) {
+    return alert("Incorrect password. Try again!");
+  }
+
+  // Success
+  localStorage.setItem('loggedInUser', JSON.stringify(user));
+  alert("Login successful! Redirecting...");
+  window.location.href = 'index.html';
+});
+
+</script>
+
+</body>
+</html>

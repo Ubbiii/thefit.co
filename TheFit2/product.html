@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TheFit | Products</title>
+  <link rel="stylesheet" href="home.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet" />
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+  
+  <!-- Header -->
+  <header>
+  <div class="logo">TheFit</div>
+  <nav>
+    <a href="index.html ">HOME</a>
+    <a href="product.html">PRODUCTS</a>
+    <a href="about.html">ABOUT</a>
+    <a href="fit.html">CONTACT</a>
+    <a href="login.html"><i class="fa-solid fa-user"></i> LOGIN</a>
+    <a href="cart.html" class="social"><i class="fa-solid fa-cart-shopping"></i></a>
+
+  </nav>
+</header>
+
+  <!-- Products Section -->
+  <main class="container">
+    <h1>Our Collection</h1>
+
+    <!-- Filter Buttons -->
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="men">Men</button>
+      <button class="filter-btn" data-filter="women">Women</button>
+      <button class="filter-btn" data-filter="kids">Kids</button>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="grid">
+      <!-- Men -->
+      <div class="product-card" data-category="men">
+        <img src="https://i.pinimg.com/1200x/c8/25/f6/c825f6349acce996cd8c016ee02fe327.jpg" alt="Men T-Shirt">
+        <div class="product-info">
+          <h4>Classic Men's Tee</h4>
+          <p>$25.99</p>
+          <div class="product-actions">
+            <button class="product-btn" 
+onclick="location.href='view.html?name=Classic%20Men%27s%20Tee&price=25.99&image=images/men1.jpg&desc=Soft%20breathable%20cotton%20tee%20for%20men'">
+  View
+</button>
+            <button class="product-btn">Buy</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="men">
+        <img src="https://i.pinimg.com/1200x/82/2e/b3/822eb3f8b8d930854ef617651c70731b.jpg" alt="Men Shorts">
+        <div class="product-info">
+          <h4>Active Shorts</h4>
+          <p>$29.99</p>
+          <div class="product-actions">
+            <button class="product-btn">View</button>
+            <button class="product-btn">Buy</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="men">
+        <img src="https://i.pinimg.com/1200x/4f/0b/0f/4f0b0f5addb258bc9855523b7237593f.jpg" alt="Men Hoodie">
+        <div class="product-info">
+          <h4>Training Hoodie</h4>
+          <p>$45.99</p>
+          <div class="product-actions">
+            <button class="product-btn">View</button>
+            <button class="product-btn">Buy</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Women -->
+      <div class="product-card" data-category="women">
+        <img src="https://i.pinimg.com/736x/6b/6d/98/6b6d983cb96d0d0fe9cc0a0141ebf1ec.jpg" alt="Women Top">
+        <div class="product-info">
+          <h4>Yoga Crop Top</h4>
+          <p>$22.99</p>
+          <div class="product-actions">
+            <button class="product-btn">View</button>
+            <button class="product-btn">Buy</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="women">
+        <img src="https://i.pinimg.com/1200x/e0/e0/62/e0e0627d42eb74babaccd166930d0746.jpg" alt="Women Leggings">
+        <div class="product-info">
+          <h4>Seamless Leggings</h4>
+          <p>$34.99</p>
+          <div class="product-actions">
+            <button class="product-btn">View</button>
+            <button class="product-btn">Buy</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="women">
+        <img src="https://i.pinimg.com/1200x/6e/08/c5/6e08c55fa48804f5d9a25b294ee461d2.jpg" alt="Women Hoodie">
+        <div class="product-info">
+          <h4>Fitness Hoodie</h4>
+          <p>$39.99</p>
+          <div class="product-actions">
+            <button class="product-btn">View</button>
+            <button class="product-btn">Buy</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kids -->
+      <div class="product-card" data-category="kids">
+        <img src="https://i.pinimg.com/1200x/22/a7/01/22a701f355e07a70c629ed0483035235.jpg" alt="Kids Tracksuit">
+        <div class="product-info">
+          <h4>MiniFit Tracksuit</h4>
+          <p>$19.99</p>
+          <div class="product-actions">
+            <button class="product-btn">View</button>
+            <button class="product-btn">Buy</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="kids">
+        <img src="https://i.pinimg.com/1200x/82/fa/35/82fa3568cfffd6cbcd58113e2d2e5eb6.jpg" alt="Kids T-shirt">
+        <div class="product-info">
+          <h4>Active T-shirt</h4>
+          <p>$15.99</p>
+          <div class="product-actions">
+            <button class="product-btn">View</button>
+            <button class="product-btn">Buy</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="kids">
+        <img src="https://i.pinimg.com/1200x/ae/3c/0f/ae3c0f98bfc15c5dd8b228941220d482.jpg" alt="Kids Shorts">
+        <div class="product-info">
+          <h4>Play Shorts</h4>
+          <p>$14.99</p>
+          <div class="product-actions">
+            <button class="product-btn">View</button>
+            <button class="product-btn">Buy</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Extra Mixed -->
+      <div class="product-card" data-category="men">
+        <img src="https://i.pinimg.com/1200x/bb/24/ef/bb24ef9a4278b425b4477d1afcca285e.jpg" alt="Men Tank">
+        <div class="product-info">
+          <h4>Muscle Tank</h4>
+          <p>$27.99</p>
+          <div class="product-actions">
+            <button class="product-btn">View</button>
+            <button class="product-btn">Buy</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="women">
+        <img src="https://i.pinimg.com/1200x/c2/8c/be/c28cbe49ed6f92d2787c703c42124c22.jpg" alt="Women Jacket">
+        <div class="product-info">
+          <h4>Training Jacket</h4>
+          <p>$49.99</p>
+          <div class="product-actions">
+            <button class="product-btn">View</button>
+            <button class="product-btn">Buy</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="kids">
+        <img src="https://i.pinimg.com/1200x/f3/de/81/f3de8199a48c156f9ea69cd510192a15.jpg" alt="Kids Hoodie">
+        <div class="product-info">
+          <h4>Junior Hoodie</h4>
+          <p>$24.99</p>
+          <div class="product-actions">
+            <button class="product-btn">View</button>
+            <button class="product-btn">Buy</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-bottom">
+      © 2025 TheFit. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- Filter Script -->
+  <script>
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const productCards = document.querySelectorAll('.product-card');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelector('.filter-btn.active').classList.remove('active');
+        btn.classList.add('active');
+
+        const category = btn.dataset.filter;
+
+        productCards.forEach(card => {
+          if (category === 'all' || card.dataset.category === category) {
+            card.style.display = 'block';
+            card.classList.add('fadeIn');
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

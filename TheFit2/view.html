@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TheFit | Product View</title>
+  <link rel="stylesheet" href="home.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet" />
+  <style>
+    .view-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 60px;
+      padding: 80px 10%;
+    }
+
+    .product-image {
+      flex: 1 1 400px;
+      text-align: center;
+    }
+
+    .product-image img {
+      width: 100%;
+      max-width: 420px;
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    }
+
+    .product-details {
+      flex: 1 1 400px;
+      color: #fff;
+    }
+
+    .product-details h2 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+      color: #f0c040;
+    }
+
+    .product-details p {
+      line-height: 1.7;
+      color: #ccc;
+      margin-bottom: 25px;
+    }
+
+    .price {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #f0c040;
+      margin-bottom: 25px;
+    }
+
+    .size-select {
+      margin-bottom: 25px;
+    }
+
+    .size-select label {
+      display: block;
+      font-weight: 500;
+      margin-bottom: 8px;
+      color: #ddd;
+    }
+
+    .size-select select {
+      padding: 10px 15px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      background-color: #1e1e1f;
+      color: #fff;
+      font-size: 1rem;
+    }
+
+    .actions {
+      display: flex;
+      gap: 15px;
+    }
+
+    .actions button {
+      padding: 12px 25px;
+      font-size: 1rem;
+      font-weight: 500;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .add-cart {
+      background-color: #f0c040;
+      color: #000;
+    }
+
+    .buy-now {
+      background-color: #000;
+      color: #f0c040;
+      border: 1px solid #f0c040;
+    }
+
+    .add-cart:hover {
+      background-color: #ffd65a;
+    }
+
+    .buy-now:hover {
+      background-color: #f0c040;
+      color: #000;
+    }
+
+    @media (max-width: 900px) {
+      .view-container {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Header -->
+  <header>
+  <div class="logo">TheFit</div>
+  <nav>
+    <a href="index.html ">HOME</a>
+    <a href="product.html">PRODUCTS</a>
+    <a href="about.html">ABOUT</a>
+    <a href="fit.html">CONTACT</a>
+    <a href="login.html"><i class="fa-solid fa-user"></i> LOGIN</a>
+    <a href="cart.html" class="social"><i class="fa-solid fa-cart-shopping"></i></a>
+
+  </nav>
+</header>
+
+  <!-- Product View Section -->
+  <main class="view-container">
+    <div class="product-image">
+      <img id="product-img" src="https://i.pinimg.com/1200x/c8/25/f6/c825f6349acce996cd8c016ee02fe327.jpg" alt="Product Image">
+    </div>
+
+    <div class="product-details">
+      <h2 id="product-name">Classic Men's Tee</h2>
+      <p id="product-desc">
+        This premium men's T-shirt is made from 100% breathable cotton with a slim-fit design. Perfect for workouts or casual wear, featuring TheFit signature logo print.
+      </p>
+      <div class="price" id="product-price">$25.99</div>
+
+      <div class="size-select">
+        <label for="size">Select Size:</label>
+        <select id="size">
+          <option value="s">S</option>
+          <option value="m">M</option>
+          <option value="l">L</option>
+          <option value="xl">XL</option>
+        </select>
+      </div>
+
+      <div class="actions">
+        <button class="add-cart">Add to Cart</button>
+        <button class="buy-now">Buy Now</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+
+
+  <!-- Script for dynamic loading -->
+  <script>
+    // Load selected product details from query parameters (if sent from products page)
+    const params = new URLSearchParams(window.location.search);
+    const name = params.get("name");
+    const price = params.get("price");
+    const image = params.get("image");
+    const desc = params.get("desc");
+
+    if (name) document.getElementById("product-name").textContent = name;
+    if (price) document.getElementById("product-price").textContent = "$" + price;
+    if (image) document.getElementById("product-img").src = image;
+    if (desc) document.getElementById("product-desc").textContent = desc;
+  </script>
+</body>
+</html>
